@@ -17,11 +17,14 @@ You do this once. Use the Google account that owns your notes, on a computer. No
 
 In the sheet **Subjects**, write one line for each subject:
 
-| Subject | Link of the Drive folder | Only for these classes |
+| Subject | Link of the Drive folder | Classes that may read it |
 |---|---|---|
-| Non-chordates | the link of the folder | *empty: all students* |
-| Practical | the link of the folder | BSc 3, BSc 5 |
+| Non-chordates | the link of the folder | BSc Sem 1 |
+| Practical | the link of the folder | BSc Sem 3, BSc Sem 5 |
 
+- **The third column decides who sees the folder.** Write one class, or several with a comma between them. **All** means every approved student. **Empty means nobody.** A change counts at once.
+- If one folder holds all semesters, write one line for each semester folder inside it, and not the big folder.
+- Students choose their class from the classes in this column. Check it in **Students** before you approve, because the class decides what they see. In a new semester, change the class there.
 - To get a link, right-click the folder in Google Drive, then **Share → Copy link**.
 - Set **General access** of every folder to **Restricted**. With "Anyone with the link", students could go round the sign-in, and you would not see it.
 - **Folders inside a folder are shown too.** Move everything out that students must not see.

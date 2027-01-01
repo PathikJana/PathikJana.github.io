@@ -25,8 +25,13 @@
     $('me').firstElementChild.textContent = me ? `Signed in as ${me.email}.` : ''; $('again').hidden = a.code !== 'waiting' && a.code !== 'net';
     if (a.code === 'signin') return door(a.text);
     if (a.ok) return shelf();
-    if (a.code === 'ask') { only('ask', 'me'); say(a.text + ' If you are a student of this class, send a request.'); if (!$('ask').elements.name.value) $('ask').elements.name.value = me.name || ''; return; }
+    if (a.code === 'ask') { only('ask', 'me'); pick(a.classes); say(a.text + ' If you are a student of this class, send a request.'); if (!$('ask').elements.name.value) $('ask').elements.name.value = me.name || ''; return; }
     only('me'); say(a.text);
+  }
+  function pick(list) { // the classes of the teacher's list; without a list the student types
+    const typed = document.querySelector('#ask input[name=group]'), sel = document.querySelector('#ask select'), on = !!(list && list.length), was = sel.value;
+    typed.hidden = typed.disabled = on; sel.hidden = sel.disabled = !on; if (!on) return;
+    sel.replaceChildren(new Option('Choose your class', ''), ...list.map(c => new Option(c, c))); if (list.includes(was)) sel.value = was;
   }
   async function shelf() {
     say('Getting the notes…'); only('me'); const a = await call('list'); if (!a.ok) return react(a);

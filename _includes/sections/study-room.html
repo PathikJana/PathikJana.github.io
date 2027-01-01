@@ -6,7 +6,7 @@
 <form id="ask" hidden><h2 class="small">Ask for access</h2>
 <label>Your full name<input name="name" autocomplete="name" maxlength="80" required></label>
 <label>Roll number<input name="roll" maxlength="40" required></label>
-<label>Class and semester<input name="group" maxlength="60" required></label>
+<label>Class and semester<input name="group" maxlength="60" required><select name="group" required hidden disabled></select></label>
 <button class="btn">Send the request</button></form>
 <div id="shelf" hidden><label class="find">Find a topic<input type="search" id="find" autocomplete="off"></label><p id="count" class="note" role="status"></p><div id="files"></div></div>
 <p id="me" class="note" hidden><span></span> <button type="button" class="cite" id="again">Check again</button> <button type="button" class="cite" id="out">Sign out</button></p>

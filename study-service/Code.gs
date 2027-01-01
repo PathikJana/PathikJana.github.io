@@ -24,7 +24,7 @@ function onOpen() {
 var HEADS = {
   Students: ['E-mail', 'Name', 'Roll number', 'Class', 'Status', 'Asked on', 'Google number'],
   Log: ['Time', 'E-mail', 'Name', 'Class', 'What', 'Subject', 'Note'],
-  Subjects: ['Subject', 'Link of the Drive folder', 'Only for these classes (empty = all)'],
+  Subjects: ['Subject', 'Link of the Drive folder', 'Classes that may read it (comma between them; All = everybody; empty = nobody)'],
   Settings: ['Setting', 'Value']
 };
 
@@ -40,6 +40,7 @@ function setup() {
   });
   var st = book.getSheetByName('Students');
   st.getRange(2, 5, 998, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['Approved', 'Waiting', 'Blocked'], true).build());
+  refresh();
   var set = book.getSheetByName('Settings');
   if (set.getLastRow() === 1) {
     set.appendRow(['Client ID', '']);
@@ -58,16 +59,29 @@ function setup() {
   book.toast('The sheets are ready. Now fill in Settings and Subjects.');
 }
 
+/** Brings the heading of Subjects and the list of classes in Students up to date. */
+function refresh() {
+  sheet('Subjects').getRange(1, 3).setValue(HEADS.Subjects[2]);
+  var list = classes(), r = sheet('Students').getRange(2, 4, 998, 1);
+  if (list.length) r.setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(list, true).setAllowInvalid(true).build());
+}
+
 function check() {
+  refresh();
   var out = [];
   out.push(setting('Client ID').indexOf('.apps.googleusercontent.com') > 0 ? 'Client ID: filled in.' : 'Client ID: MISSING or not complete (sheet Settings).');
   var subs = subjects();
   if (!subs.length) out.push('Subjects: NONE yet (sheet Subjects).');
   subs.forEach(function (s) {
-    try { DriveApp.getFolderById(s.id); out.push(s.name + ': folder found.'); } catch (e) { out.push(s.name + ': the folder CANNOT be opened. Check the link.'); }
+    try { DriveApp.getFolderById(s.id); out.push(s.name + ': folder found. ' + (s.groups.indexOf('all') >= 0 ? 'EVERYBODY may read it.' : s.groups.length ? 'For: ' + s.labels.join(', ') + '.' : 'NOBODY may read it: write the classes in column C.')); } catch (e) { out.push(s.name + ': the folder CANNOT be opened. Check the link.'); }
   });
   forgetList();
   var files = library(); out.push('Files found: ' + files.length + '.');
+  var n = sheet('Students').getLastRow() - 1, known = classes().map(tidyClass), lost = [];
+  if (n > 0) sheet('Students').getRange(2, 1, n, 5).getValues().forEach(function (v) {
+    if (v[0] && v[4] !== 'Blocked' && !groupsOf(v[3]).some(function (g) { return known.indexOf(g) >= 0; })) lost.push((v[1] || v[0]) + ' (' + (v[3] || 'no class') + ')');
+  });
+  if (lost.length) out.push('Students whose class is not in the sheet Subjects: ' + lost.slice(0, 15).join(', ') + (lost.length > 15 ? ' and ' + (lost.length - 15) + ' more' : '') + '. Choose their class in the sheet Students.');
   SpreadsheetApp.getUi().alert(out.join('\n'));
 }
 
@@ -78,7 +92,7 @@ function approveAll() {
   r.setValues(v); SpreadsheetApp.getActive().toast(k + ' approved.');
 }
 function signOutAll() { PropertiesService.getScriptProperties().setProperty('SECRET', Utilities.getUuid() + Utilities.getUuid()); SpreadsheetApp.getActive().toast('Everybody has to sign in again.'); }
-function forgetList() { CacheService.getScriptCache().remove('files'); }
+function forgetList() { CacheService.getScriptCache().remove('library'); }
 
 // ---------- answers to the website ----------
 function doGet() { return say({ ok: true, text: 'The study material service is running.' }); }
@@ -114,7 +128,7 @@ function login(q) {
 function state(me, who) {
   if (me && me.sub && who && me.sub !== who.sub) return { ok: false, code: 'blocked', text: 'This e-mail address belongs to another Google account. Please write to your teacher.' };
   if (!me) return String(setting('New students may ask for access')).toLowerCase() === 'yes'
-    ? { ok: false, code: 'ask', text: 'You are not on the list yet.' }
+    ? { ok: false, code: 'ask', text: 'You are not on the list yet.', classes: classes() }
     : { ok: false, code: 'closed', text: 'You are not on the list of students. Please write to your teacher.' };
   if (me.status === 'Approved') return { ok: true, code: 'approved' };
   if (me.status === 'Blocked') return { ok: false, code: 'blocked', text: 'This account has no access. Please write to your teacher.' };
@@ -125,7 +139,11 @@ function ask(who, q) {
   var me = student(who.email); if (me) return state(me, who);
   if (state(null).code !== 'ask') return state(null);
   var name = short(q.name, 80), roll = short(q.roll, 40), group = short(q.group, 60);
-  if (!name || !roll || !group) return { ok: false, code: 'ask', text: 'Please fill in all three fields.' };
+  if (!name || !roll || !group) return { ok: false, code: 'ask', text: 'Please fill in all three fields.', classes: classes() };
+  var list = classes(); if (list.length) {
+    group = list.filter(function (c) { return tidyClass(c) === tidyClass(group); })[0];
+    if (!group) return { ok: false, code: 'ask', text: 'Please choose your class from the list.', classes: list };
+  }
   var lock = LockService.getScriptLock(); lock.waitLock(20000);
   try { if (!student(who.email)) sheet('Students').appendRow([who.email, safe(name), safe(roll), safe(group), 'Waiting', new Date(), "'" + who.sub]); SpreadsheetApp.flush(); } finally { lock.releaseLock(); }
   log(who.email, name, group, 'Asked for access', '', '');
@@ -147,24 +165,44 @@ function subjects() {
   var s = sheet('Subjects'), n = s.getLastRow() - 1; if (n < 1) return [];
   return s.getRange(2, 1, n, 3).getValues().map(function (r) {
     var m = String(r[1]).match(/[-\w]{25,}/);
-    return { name: String(r[0]).trim(), id: m ? m[0] : '', groups: String(r[2]).split(',').map(tidy).filter(String) };
+    return { name: String(r[0]).trim(), id: m ? m[0] : '', groups: groupsOf(r[2]), labels: String(r[2]).split(',').map(function (x) { return x.trim(); }).filter(tidyClass) };
   }).filter(function (x) { return x.name && x.id; });
 }
+/** All classes named in the sheet Subjects, each once. */
+function classes() {
+  var seen = {}, out = [];
+  subjects().forEach(function (s) { s.labels.forEach(function (c) { var t = tidyClass(c); if (t !== 'all' && !seen[t]) { seen[t] = 1; out.push(c); } }); });
+  return out.sort(function (a, b) { return a.localeCompare(b, undefined, { numeric: true }); });
+}
+function groupsOf(x) { return String(x).split(',').map(tidyClass).filter(String); }
+/** "B.Sc. Semester-III", "BSc Sem 3" and "bsc sem3" are the same class. */
+function tidyClass(x) {
+  var roman = { i: '1', ii: '2', iii: '3', iv: '4', v: '5', vi: '6', vii: '7', viii: '8' };
+  var words = String(x).toLowerCase().replace(/\./g, '').replace(/semester/g, 'sem').match(/[\p{L}\p{M}]+|\p{N}+/gu) || [];
+  return words.map(function (w) { return roman[w] || w; }).join(' ');
+}
 function library() {
-  var box = CacheService.getScriptCache(), had = box.get('files'); if (had) return JSON.parse(had);
+  // The list of files is kept for some minutes. The classes are always read fresh, and a changed sheet Subjects counts at once.
+  var subs = subjects(), key = subs.map(function (s) { return s.name + '>' + s.id; }).join('|'), box = CacheService.getScriptCache(), had = JSON.parse(box.get('library') || 'null');
+  var fresh = function (list) { list.forEach(function (f) { f.groups = subs[f.row].groups; }); return list; };
+  if (had && had.key === key) return fresh(had.files);
   var out = [];
-  subjects().forEach(function (s) { try { walk(DriveApp.getFolderById(s.id), s, '', 0, out); } catch (e) { console.warn('Folder of ' + s.name + ': ' + e); } });
+  subs.forEach(function (s, i) { s.row = i; try { walk(DriveApp.getFolderById(s.id), s, '', 0, out); } catch (e) { console.warn('Folder of ' + s.name + ': ' + e); } });
   out.sort(function (a, b) { return a.part.localeCompare(b.part) || a.name.localeCompare(b.name, undefined, { numeric: true }); });
-  try { box.put('files', JSON.stringify(out), LIST_MINUTES * 60); } catch (e) {} // a very long list is simply read again
-  return out;
+  try { box.put('library', JSON.stringify({ key: key, files: out }), LIST_MINUTES * 60); } catch (e) {} // a very long list is simply read again
+  return fresh(out);
 }
 var KINDS = { 'application/pdf': 'pdf', 'image/jpeg': 'image', 'image/png': 'image', 'image/webp': 'image', 'application/vnd.google-apps.document': 'google', 'application/vnd.google-apps.presentation': 'google', 'application/vnd.google-apps.spreadsheet': 'google' };
 function walk(folder, s, part, depth, out) {
   var it = folder.getFiles();
-  while (it.hasNext()) { var f = it.next(), k = KINDS[f.getMimeType()]; if (k) out.push({ id: f.getId(), name: f.getName(), subject: s.name, part: part, kind: k, mime: f.getMimeType(), date: f.getLastUpdated().getTime(), groups: s.groups }); }
+  while (it.hasNext()) { var f = it.next(), k = KINDS[f.getMimeType()]; if (k) out.push({ id: f.getId(), name: f.getName(), subject: s.name, part: part, kind: k, mime: f.getMimeType(), date: f.getLastUpdated().getTime(), row: s.row }); }
   if (depth < 4) { var d = folder.getFolders(); while (d.hasNext()) { var g = d.next(); walk(g, s, part ? part + ' / ' + g.getName() : g.getName(), depth + 1, out); } }
 }
-function allowed(me) { return library().filter(function (f) { return !f.groups.length || f.groups.indexOf(tidy(me.group)) >= 0; }); }
+/** Only the notes of the student's own class. A subject without a class is shown to nobody. */
+function allowed(me) {
+  var mine = groupsOf(me.group).filter(function (g) { return g !== 'all'; });
+  return library().filter(function (f) { return f.groups.indexOf('all') >= 0 || f.groups.some(function (g) { return mine.indexOf(g) >= 0; }); });
+}
 function publicFile(f) { return { id: f.id, name: f.name.replace(/\.(pdf|jpe?g|png|webp)$/i, ''), subject: f.subject, part: f.part, date: f.date }; }
 
 // ---------- the sheets ----------
