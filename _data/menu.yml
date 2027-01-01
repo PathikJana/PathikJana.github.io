@@ -1,0 +1,8 @@
+# The menu at the top of every page
+- {name: Research, url: /research/}
+- {name: Publications, url: /publications/}
+- {name: Teaching, url: /teaching/}
+- {name: Software, url: /software/}
+- {name: Resources, url: /resources/}
+- {name: Gallery, url: /gallery/}
+- {name: Contact, url: /contact/}

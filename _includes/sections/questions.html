@@ -1,0 +1,4 @@
+<section class="dry"><div class="wrap"><h2>Questions I work on</h2>
+<div class="two">{% for q in site.data.questions %}<div><h3>{{ q.title }}</h3><p>{{ q.text }}</p></div>{% endfor %}</div>
+<p class="more"><a href="{{ '/publications/' | relative_url }}">See the papers and the open data</a></p>
+</div></section>

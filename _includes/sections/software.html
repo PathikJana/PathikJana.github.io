@@ -1,0 +1,10 @@
+{% for s in site.data.software %}<section class="dry{% cycle '', ' white' %}"><div class="wrap">
+ <div class="toolrow"><div>
+  <div class="tname">{% if s.logo %}<img src="{{ '/assets/images/' | append: s.logo | relative_url }}" width="72" height="72" alt="">{% endif %}<h2>{{ s.name }}</h2></div>
+  <p>{{ s.text }}</p>
+  {% if s.uses %}<dl class="uses">{% for u in s.uses %}<dt>{{ u.who }}</dt><dd>{{ u.what }}</dd>{% endfor %}</dl>{% endif %}
+ </div>{% if s.picture %}<figure><img src="{{ '/assets/images/' | append: s.picture | relative_url }}" width="1280" height="800" alt="{{ s.alt }}"><figcaption>{{ s.caption }}</figcaption></figure>{% endif %}</div>
+ <div class="go">{% if s.open %}<a class="btn" href="{{ s.open }}">Open {{ s.name }}</a>{% endif %}{% for l in s.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</div>
+ {% if s.repository %}<p class="ver" data-repository="{{ s.repository }}" hidden></p>{% endif %}
+ {% if s.remark %}<p class="news">{{ s.remark }}</p>{% endif %}
+</div></section>{% endfor %}

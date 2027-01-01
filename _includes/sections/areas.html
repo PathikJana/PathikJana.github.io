@@ -1,0 +1,3 @@
+<section class="dry"><div class="wrap areas">
+{% for a in site.data.areas %}<div{% if a.id %} id="{{ a.id }}"{% endif %}><h2><a href="{{ a.url | relative_url }}">{{ a.name }}</a></h2><p>{{ a.text }}</p></div>
+{% endfor %}</div></section>

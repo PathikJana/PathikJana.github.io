@@ -1,0 +1,5 @@
+<section class="dry white"><div class="wrap"><h2>Short videos</h2>
+<p>Each video shows one task step by step in <a href="{{ '/software/' | relative_url }}">FieldClass</a>, with example data.</p>
+<div class="two">{% for g in site.data.videos %}<div><h3>{{ g.group }}</h3><ul class="videos">{% for v in g.items %}<li><a href="https://youtu.be/{{ v.id }}">{{ v.title }}</a><span>{{ v.length }}</span></li>{% endfor %}</ul></div>{% endfor %}</div>
+<p class="more"><a href="https://www.youtube.com/playlist?list=PLO2b0mnKBkYE">See all the videos</a></p>
+</div></section>

@@ -1,0 +1,18 @@
+# Software. To add another program, copy the block and change it. Lines that you leave out are not shown.
+- name: FieldClass
+  logo: fieldclass-logo.png
+  picture: fieldclass.webp
+  alt: FieldClass comparing the height of tomato seedlings grown with compost and with cow dung
+  caption: Two groups compared in the Statistics Lab, with the example data.
+  text: A free app that I develop for biology research and teaching. It opens in the browser of a computer or a phone and also works without the internet. You need no account, and your work stays on your own device.
+  uses:
+    - {who: For researchers, what: "Statistical tests, ecology methods, literature reviews and meta-analysis. Most results come with a methods text and an R script to check them."}
+    - {who: For teachers, what: "Syllabus, lecture plans, question papers, quizzes and a blackboard for the classroom."}
+    - {who: For students, what: "Every tool has example data, so you can learn a method before you use your own numbers."}
+  open: https://shripkj-stack.github.io/fieldclass/
+  links:
+    - {label: Watch the video tutorials, url: "https://www.youtube.com/playlist?list=PLO2b0mnKBkYE"}
+    - {label: Download it or see the source code, url: "https://github.com/shripkj-stack/fieldclass"}
+    - {label: Cite it, url: "https://doi.org/10.5281/zenodo.24728987"}
+  repository: shripkj-stack/fieldclass
+  remark: FieldClass is under continuous development, so please update to the newest version from time to time.

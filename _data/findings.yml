@@ -1,0 +1,25 @@
+# Findings in plain words. "home: true" shows a finding on the home page too.
+- title: The eggs are inside the plant
+  home: true
+  text: A female black marsh dart, <i>Onychargia atrocyana</i>, does not drop her eggs on a leaf. She places them inside the stem, in rows that form a zigzag, and she may go under the water to do it.
+  papers:
+    - {label: Paper of 2022, doi: 10.60024/nodo.v9i9.a6}
+- title: A troublesome weed can be a nursery
+  home: true
+  text: Water hyacinth is known as a pest that chokes ponds. Yet among the plants we compared, the black marsh dart laid at the highest rate on it, and the orange-tailed marsh dart, <i>Ceriagrion cerinorubellum</i>, laid its largest clutches there.
+  papers:
+    - {label: Paper of 2024, doi: 10.11609/jott.8757.16.9.25904-25912}
+    - {label: Paper of 2026, doi: 10.55446/IJE.2026.3722}
+- title: A female can refuse
+  text: "Males of the orange-tailed marsh dart hold territories and display to females. The females are not passive: we reported their active resistance for the first time in this species."
+  papers:
+    - {label: Paper of 2026, doi: 10.55446/IJE.2026.3722}
+- title: One fight lasted 46 minutes
+  home: true
+  text: A male <i>Copera marginipes</i> fought an intruder who was already joined to a female. He won her in the end, but lost the foot of his right middle leg.
+  papers:
+    - {label: Paper of 2022, doi: 10.60024/nodo.v9i9.a10}
+- title: Six species we found only by the river
+  text: Of the 19 damselfly species we found in Paschim Medinipur, six were seen only along riverbanks. Losing those banks could mean losing them from the district.
+  papers:
+    - {label: Paper of 2021, doi: 10.11609/jott.6683.13.7.18809-18816}

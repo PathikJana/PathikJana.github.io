@@ -1,0 +1,17 @@
+---
+layout: base
+---
+<header class="above"><div class="wrap">
+ {% include menu.html %}
+ <div class="split">
+  <div class="who">
+   <h1>{{ site.title }}</h1>
+   <p class="say">{{ page.message }}</p>
+   <p class="post">{{ page.intro }}</p>
+  </div>
+  <div class="art">{% include art/hero.svg %}</div>
+ </div>
+</div></header>
+<main id="main">
+{% for s in page.sections %}{% include sections/{{ s }}.html %}{% endfor %}
+</main>

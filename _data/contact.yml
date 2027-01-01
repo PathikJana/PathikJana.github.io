@@ -1,0 +1,17 @@
+# The reasons to write on the Contact page. "subject" is filled in for the sender.
+- title: You saw something at a pond
+  text: Tell me the date, the place, the plant and what the animals did. A photograph helps.
+  label: Write about a sighting
+  subject: A sighting at a pond
+- title: You are a student or a teacher
+  text: Ask about a field exercise, a project, or how to begin with damselflies.
+  label: Write about teaching
+  subject: A question about teaching or a project
+- title: You read one of my papers
+  text: Ask for a copy, for data, or about working together.
+  label: Write about research
+  subject: About your research
+- title: You use FieldClass
+  text: Tell me what does not work, or what you miss. Please name the page and the version, and do not send confidential data.
+  label: Write about FieldClass
+  subject: About FieldClass

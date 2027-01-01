@@ -1,0 +1,12 @@
+# Videos on the Teaching page
+- group: For students of statistics and ecology
+  items:
+    - {title: Which statistical test should I use?, id: Uin0JPhuasY, length: "3:08"}
+    - {title: "Bring data from Excel for a t-test, ANOVA or chi-square", id: l0cS7jkQxyY, length: "2:28"}
+    - {title: Species diversity and comparing communities, id: RmQq1QQqL3A, length: "3:10"}
+    - {title: Population size from mark and recapture, id: XBDlxNWAxBw, length: "3:22"}
+- group: For teachers
+  items:
+    - {title: Digital blackboard and presentations, id: AQta8DUGECc, length: "3:22"}
+    - {title: Question papers and student quizzes, id: HABzwpMZ6tY, length: "3:38"}
+    - {title: Literature review step by step, id: ALt5p8HqV_A, length: "3:04"}
