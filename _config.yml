@@ -1,0 +1,17 @@
+# Settings of the whole website
+title: Dr. Pathik Kr Jana
+description: Behaviour and ecology of damselflies in West Bengal, India. Research, publications, teaching and software.
+url: "https://pathikjana.github.io"
+baseurl: ""
+email: pathikjana@gmail.com
+orcid: 0000-0002-8721-3249
+github: shripkj-stack
+
+collections:
+  notes:
+    output: true
+    permalink: /teaching/:name/
+defaults:
+  - scope: {path: "", type: notes}
+    values: {layout: note}
+exclude: [README.md, HOW-TO-EDIT.md]
