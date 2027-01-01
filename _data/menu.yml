@@ -7,6 +7,7 @@
 - group: Learn and use
   items:
     - {name: Teaching, url: /teaching/, icon: teaching}
+    - {name: Study material, url: /study/, icon: study, needs: study}
     - {name: Software, url: /software/, icon: software}
     - {name: Resources, url: /resources/, icon: resources}
 - group: Write to me

@@ -1,0 +1,18 @@
+<section class="dry"><div class="wrap">
+{% if site.data.study.client_id != '' and site.data.study.service != '' %}<div id="room" data-client="{{ site.data.study.client_id }}" data-service="{{ site.data.study.service }}" data-pdf="{{ '/assets/pdf/' | relative_url }}">
+<p id="say" class="lead" role="status">One moment…</p>
+<div id="door" hidden><div id="button"></div>
+<p class="note">When you sign in and when you open a note, your name, e-mail address, the note and the time are written down. Only your teacher can see this list. It shows which notes are being used. <a href="{{ '/privacy/' | relative_url }}">Read more about this</a></p></div>
+<form id="ask" hidden><h2 class="small">Ask for access</h2>
+<label>Your full name<input name="name" autocomplete="name" maxlength="80" required></label>
+<label>Roll number<input name="roll" maxlength="40" required></label>
+<label>Class and semester<input name="group" maxlength="60" required></label>
+<button class="btn">Send the request</button></form>
+<div id="shelf" hidden><label class="find">Find a topic<input type="search" id="find" autocomplete="off"></label><p id="count" class="note" role="status"></p><div id="files"></div></div>
+<p id="me" class="note" hidden><span></span> <button type="button" class="cite" id="again">Check again</button> <button type="button" class="cite" id="out">Sign out</button></p>
+<noscript><p>This page needs JavaScript.</p></noscript></div>
+<dialog id="reader" aria-labelledby="title"><header><h2 id="title"></h2><span id="where"></span><button type="button" id="less" aria-label="Smaller">−</button><button type="button" id="moreb" aria-label="Larger">+</button><button type="button" id="close">Close</button></header><div id="pages" tabindex="0"></div></dialog>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="{{ '/assets/study.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{% else %}<p class="lead">This page will open soon.</p>{% endif %}
+</div></section>

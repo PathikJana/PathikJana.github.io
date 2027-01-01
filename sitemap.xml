@@ -4,6 +4,6 @@ layout: null
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>{{ site.url }}/</loc></url>
-{% for g in site.data.menu %}{% for m in g.items %}<url><loc>{{ site.url }}{{ m.url }}</loc></url>
+{% for g in site.data.menu %}{% for m in g.items %}{% if m.needs %}{% continue %}{% endif %}<url><loc>{{ site.url }}{{ m.url }}</loc></url>
 {% endfor %}{% endfor %}{% for n in site.notes %}<url><loc>{{ site.url }}{{ n.url }}</loc></url>
 {% endfor %}</urlset>

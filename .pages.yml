@@ -103,16 +103,6 @@ content:
     fields:
       - {name: title, label: Question, type: string, required: true}
       - {name: text, label: Text, type: text, required: true}
-  - name: study
-    label: Study material link
-    type: file
-    path: _data/study.yml
-    operations: {delete: false}
-    fields:
-      - {name: title, label: Title, type: string, required: true}
-      - {name: text, label: Text, type: text}
-      - {name: button, label: Words on the button, type: string, required: true}
-      - {name: url, label: Address of the Google Site, type: string}
   - name: notes
     label: Teaching notes
     type: collection
