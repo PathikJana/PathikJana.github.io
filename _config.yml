@@ -14,4 +14,4 @@ collections:
 defaults:
   - scope: {path: "", type: notes}
     values: {layout: note}
-exclude: [README.md, HOW-TO-EDIT.md]
+exclude: [README.md, HOW-TO-EDIT.md, study-service]

@@ -20,7 +20,7 @@ Open the file on GitHub, press the **pencil**, change it, and press **Commit cha
 | change the picture story on the home page | `_data/story.yml` |
 | change a finding | `_data/findings.yml` |
 | change the research questions | `_data/questions.yml` |
-| add the link to the study material | `_data/study.yml` |
+| connect the study material for students | `_data/study.yml`, see `study-service/SET-UP.md` |
 | add a video | `_data/videos.yml` |
 | add a program | `_data/software.yml` |
 | add a link to the Resources page | `_data/resources.yml` |

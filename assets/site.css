@@ -111,10 +111,19 @@ dl{margin:0}dt{font-weight:700}dd{margin:0 0 16px}
 footer{border-top:1px solid var(--line);background:var(--air);padding:54px 0 36px}footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px 60px}footer h2{font-size:33px;margin-bottom:12px}footer p{margin:0}footer .fine{grid-column:1/-1;color:var(--soft);font-size:17px;max-width:none;margin-top:12px}
 
 @media(min-width:1500px){.hero .words{width:39%}}
+/* study material */
+#room form{max-width:520px}#room label{display:block;font-weight:700;margin-bottom:18px}#room input{display:block;width:100%;margin-top:5px;font:inherit;font-weight:400;padding:11px 13px;border:1px solid #6f8b8f;border-radius:5px;background:#fff;color:var(--ink)}#room input:focus-visible{outline:3px solid var(--tail);outline-offset:1px}
+#room button.btn{border:0;font:700 19px/1.2 'Alegreya Sans',Candara,sans-serif;min-height:46px;cursor:pointer}#button{min-height:44px;margin-bottom:26px}#me{margin-top:36px}#me .cite{margin-left:14px}#count{margin-bottom:14px}#room [hidden]{display:none}
+#files details{border-top:1px solid var(--line)}#files summary{font:500 26px/1.25 Alegreya,Georgia,serif;padding:16px 0;cursor:pointer}#files summary span{font:400 17px 'Alegreya Sans',Candara,sans-serif;color:var(--soft);margin-left:12px}#files summary:focus-visible{outline:3px solid var(--tail)}#files h3{font-size:21px;margin:14px 0 8px}#files .links{margin:0 0 22px 20px}#files li{display:flex;justify-content:space-between;gap:20px;align-items:baseline;padding:4px 0}#files li span{color:var(--soft);font-size:16px;white-space:nowrap}
+.noteb{font:inherit;color:var(--water);background:none;border:0;text-align:left;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;padding:9px 0;cursor:pointer}.noteb:hover{text-decoration-thickness:2px}.noteb[aria-busy]{opacity:.5}
+#reader{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#26383c}#reader[open]{display:flex;flex-direction:column}#reader header{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--night);color:#fff}#reader h2{font-size:22px;margin:0 auto 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}#reader header span{white-space:nowrap;color:#bcd6d4;font-size:17px}#reader header button{font:700 18px/1 'Alegreya Sans',Candara,sans-serif;color:#fff;background:#14525e;border:0;border-radius:5px;min-width:44px;min-height:44px;padding:0 14px;cursor:pointer}#reader button:focus-visible,#pages:focus-visible{outline:3px solid var(--flame);outline-offset:-3px}
+#pages{flex:1;overflow:auto;padding:14px 0;position:relative}#pages>p{color:#fff;padding:30px}.sheet{margin:0 auto 14px;background:#fff}.sheet canvas{display:block;width:100%;height:100%}#reader header button,#reader header span{flex:none}@media(max-width:480px){#reader header{gap:7px;padding:7px 8px}#reader h2{font-size:19px}#reader header span{font-size:15px}#reader header button{padding:0 12px;font-size:16px}}@media print{#reader{display:none!important}}
+
+@media(max-width:1180px){.hero{display:block;min-height:0}.hero .back{position:static;display:block;height:auto;aspect-ratio:2/1;object-position:30% 40%}.hero::after{display:none}.hero .words{width:auto;min-width:0;padding:38px 44px 50px}.hero .say{max-width:30em}}
 @media(max-width:1180px){.toolrow{grid-template-columns:1fr;gap:28px}}
 @media(max-width:860px){
  body{font-size:18px}.wrap{padding:0 22px}section.dry,.water{padding:58px 0}
- .hero{display:block;min-height:0}.hero .back{position:static;height:auto;aspect-ratio:5/4;object-position:30% 50%}.hero::after{display:none}.hero .words{width:auto;min-width:0;padding:30px 22px 44px}
+ .hero .back{aspect-ratio:5/4;object-position:30% 50%}.hero .words{padding:30px 22px 44px}
  .head{min-height:250px}.head .wrap{padding-block:90px 26px}.head .post{font-size:20px}.head .back{object-position:62% 40%}.head::after{background:linear-gradient(0deg,#042026f2 12%,#042026a8 55%,#04202633)}
  .areas,.two,.plates,.topic.seen,footer .wrap{grid-template-columns:1fr}.topic.seen{gap:22px}.pubs li,.news-list li{grid-template-columns:1fr}
  .tell h3{gap:12px}
