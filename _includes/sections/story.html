@@ -1,0 +1,5 @@
+{% assign st = site.data.story %}<section class="water story" id="findings"><div class="wrap">
+<h2>{{ st.title }}</h2><p class="lead">{{ st.intro }}</p>
+<ol class="steps">{% for s in st.steps %}<li><figure><img src="{{ s.photo | relative_url }}" loading="lazy" width="1200" height="900" alt="{{ s.alt | escape }}"></figure><div class="tell"><h3><span>{{ forloop.index }}</span>{{ s.title }}</h3><p>{{ s.text }}</p></div></li>{% endfor %}</ol>
+<p class="more"><a href="https://doi.org/{{ st.paper }}">Read the paper</a><a href="{{ '/research/' | relative_url }}">More of what the pond has taught me</a></p>
+</div></section>

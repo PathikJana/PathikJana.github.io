@@ -1,13 +1,7 @@
 ---
 layout: base
 ---
-<header class="above band"><div class="wrap">
- {% include menu.html %}
- <div class="split">
-  <div class="who"><h1>{{ page.title }}</h1>{% if page.summary %}<p class="post">{{ page.summary }}</p>{% endif %}</div>
-  <div class="art">{% include art/band.svg %}</div>
- </div>
-</div></header>
-<main id="main"><div class="strip"></div>
+<main id="main">
+{% include head.html intro=page.summary %}
 <section class="dry"><div class="wrap"><div class="note-body">{{ content }}</div><p class="more"><a href="{{ '/teaching/' | relative_url }}">All teaching material</a></p></div></section>
 </main>

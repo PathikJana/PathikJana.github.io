@@ -1,4 +1,8 @@
-<section class="dry"><div class="wrap"><h2>Questions I work on</h2>
-<div class="two">{% for q in site.data.questions %}<div><h3>{{ q.title }}</h3><p>{{ q.text }}</p></div>{% endfor %}</div>
-<p class="more"><a href="{{ '/publications/' | relative_url }}">See the papers and the open data</a></p>
-</div></section>
+<section class="pond" aria-labelledby="questions"><div class="up"><div class="wrap split">
+<div class="text"><h2 id="questions">Questions I work on</h2>{% for q in site.data.questions limit: 2 %}<h3>{{ q.title }}</h3><p>{{ q.text }}</p>{% endfor %}</div>
+<div class="art">{% include art/hero.svg %}</div>
+</div></div>
+<div class="water down"><div class="wrap split">
+<div class="text">{% for q in site.data.questions offset: 2 %}<h3>{{ q.title }}</h3><p>{{ q.text }}</p>{% endfor %}<p class="more"><a href="{{ '/publications/' | relative_url }}">See the papers and the open data</a></p></div>
+<div class="art">{% include art/under-short.svg %}</div>
+</div></div></section>

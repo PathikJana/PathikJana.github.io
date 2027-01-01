@@ -1,8 +1,20 @@
-# Field photographs on the Gallery page, shown one after another in this order.
+# Field photographs on the Fieldwork & Gallery page, shown one after another in this order.
 # To add one: upload the picture to assets/images/gallery/ and copy three lines.
 - file: /assets/images/gallery/ceriagrion-tandem-water-lily.jpg
   species: Ceriagrion cerinorubellum
   text: "Orange-tailed marsh dart: a pair in tandem on the bud of a water lily. The male, above, holds the female behind the head."
+- file: /assets/images/gallery/pseudocopera-ciliata-mating-wheel.jpg
+  species: Pseudocopera ciliata
+  text: A pair mating on a dry twig. The male, above, has striking white legs.
+- file: /assets/images/gallery/onychargia-laying-eggs.jpg
+  species: Onychargia atrocyana
+  text: "Black marsh dart laying eggs. The male holds the female while she works with her head under the water."
+- file: /assets/images/gallery/onychargia-egg-marks-colocasia.jpg
+  species: Onychargia atrocyana
+  text: Marks left by egg laying in the petiole of taro, Colocasia esculenta.
+- file: /assets/images/gallery/onychargia-grooming.jpg
+  species: Onychargia atrocyana
+  text: A female grooming herself after laying her eggs.
 - file: /assets/images/gallery/ceriagrion-tandem-leaf.jpg
   species: Ceriagrion cerinorubellum
   text: The male holds on to the tip of a leaf, and the female hangs from him.
@@ -11,7 +23,7 @@
   text: The same species mating. The bodies of the two form a closed wheel.
 - file: /assets/images/gallery/onychargia-tandem.jpg
   species: Onychargia atrocyana
-  text: "Black marsh dart: a pair in tandem. The female, striped yellow, begins to bend her body towards the dark male."
+  text: A pair in tandem. The female, striped yellow, begins to bend her body towards the dark male.
 - file: /assets/images/gallery/onychargia-mating-wheel.jpg
   species: Onychargia atrocyana
   text: The black marsh dart mating among water plants.

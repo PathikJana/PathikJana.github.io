@@ -16,6 +16,26 @@ content:
     fields:
       - {name: message, label: Message, type: text, required: true}
       - {name: intro, label: One sentence about you, type: text, required: true}
+      - {name: photo, label: Large photograph, type: string}
+      - {name: portrait, label: Your portrait, type: string}
+  - name: story
+    label: Picture story
+    type: file
+    path: _data/story.yml
+    operations: {delete: false}
+    fields:
+      - {name: title, label: Title, type: string, required: true}
+      - {name: intro, label: Introduction, type: text}
+      - {name: paper, label: DOI of the paper, type: string}
+      - name: steps
+        label: Steps
+        type: object
+        list: {collapsible: {summary: "{index}. {title}"}}
+        fields:
+          - {name: title, label: Title, type: string, required: true}
+          - {name: photo, label: Photograph, type: image, required: true}
+          - {name: alt, label: What the photograph shows (for blind readers), type: string, required: true}
+          - {name: text, label: Text, type: text, required: true}
   - name: news
     label: News
     type: file
@@ -64,7 +84,8 @@ content:
     operations: {delete: false}
     fields:
       - {name: title, label: Title, type: string, required: true}
-      - {name: home, label: Show on the home page too, type: boolean}
+      - {name: photo, label: Photograph (optional), type: image}
+      - {name: caption, label: Words below the photograph, type: string}
       - {name: text, label: Text, type: text, required: true, description: "For italics write <i>Species name</i>"}
       - name: papers
         label: Papers
@@ -82,6 +103,16 @@ content:
     fields:
       - {name: title, label: Question, type: string, required: true}
       - {name: text, label: Text, type: text, required: true}
+  - name: study
+    label: Study material link
+    type: file
+    path: _data/study.yml
+    operations: {delete: false}
+    fields:
+      - {name: title, label: Title, type: string, required: true}
+      - {name: text, label: Text, type: text}
+      - {name: button, label: Words on the button, type: string, required: true}
+      - {name: url, label: Address of the Google Site, type: string}
   - name: notes
     label: Teaching notes
     type: collection
