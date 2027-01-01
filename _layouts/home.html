@@ -6,8 +6,8 @@ layout: base
  <div class="split">
   <div class="who">
    <h1>{{ site.title }}</h1>
-   <p class="say">{{ page.message }}</p>
-   <p class="post">{{ page.intro }}</p>
+   <p class="say">{{ site.data.home.message }}</p>
+   <div class="intro">{% if site.data.home.portrait %}<img class="portrait" src="{{ site.data.home.portrait | relative_url }}" width="414" height="414" alt="Dr. Pathik Kr Jana">{% endif %}<p class="post">{{ site.data.home.intro }}</p></div>
   </div>
   <div class="art">{% include art/hero.svg %}</div>
  </div>

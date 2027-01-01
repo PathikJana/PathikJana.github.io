@@ -1,0 +1,188 @@
+# Settings of the editor at app.pagescms.org. The website itself does not use this file.
+settings:
+  content:
+    merge: true
+media:
+  input: assets/images/gallery
+  output: /assets/images/gallery
+  extensions: [jpg, jpeg, png, webp]
+  maxsize: 6MB
+content:
+  - name: home
+    label: Home page message
+    type: file
+    path: _data/home.yml
+    operations: {delete: false}
+    fields:
+      - {name: message, label: Message, type: text, required: true}
+      - {name: intro, label: One sentence about you, type: text, required: true}
+  - name: news
+    label: News
+    type: file
+    path: _data/news.yml
+    list: true
+    operations: {delete: false}
+    fields:
+      - {name: date, label: Month and year, type: string, required: true}
+      - {name: text, label: News, type: text, required: true}
+      - {name: url, label: Link (optional), type: string}
+  - name: publications
+    label: Publications
+    type: file
+    path: _data/publications.yml
+    list: true
+    operations: {delete: false}
+    fields:
+      - {name: year, label: Year, type: number, required: true}
+      - {name: title, label: Title, type: text, required: true, description: "For italics write <i>Species name</i>"}
+      - {name: authors, label: "Authors, such as Jana PK, Mallick PH", type: string, required: true}
+      - {name: journal, label: Journal, type: string, required: true}
+      - {name: volume, label: Volume, type: string}
+      - {name: issue, label: Issue, type: string}
+      - {name: pages, label: Pages, type: string}
+      - {name: details, label: "Remark, such as published online", type: string}
+      - {name: doi, label: "DOI, without https://doi.org/", type: string, required: true}
+      - {name: free, label: Free to read, type: boolean}
+  - name: datasets
+    label: Open data
+    type: file
+    path: _data/datasets.yml
+    list: true
+    operations: {delete: false}
+    fields:
+      - {name: year, label: Year, type: number, required: true}
+      - {name: title, label: Title, type: text, required: true}
+      - {name: authors, label: Authors, type: string, required: true}
+      - {name: journal, label: "Kept at, such as Zenodo", type: string, required: true}
+      - {name: doi, label: "DOI, without https://doi.org/", type: string, required: true}
+      - {name: free, label: Free to read, type: boolean}
+  - name: findings
+    label: Findings
+    type: file
+    path: _data/findings.yml
+    list: true
+    operations: {delete: false}
+    fields:
+      - {name: title, label: Title, type: string, required: true}
+      - {name: home, label: Show on the home page too, type: boolean}
+      - {name: text, label: Text, type: text, required: true, description: "For italics write <i>Species name</i>"}
+      - name: papers
+        label: Papers
+        type: object
+        list: {collapsible: {summary: "{label}"}}
+        fields:
+          - {name: label, label: "Words of the link, such as Paper of 2026", type: string, required: true}
+          - {name: doi, label: DOI, type: string, required: true}
+  - name: questions
+    label: Research questions
+    type: file
+    path: _data/questions.yml
+    list: true
+    operations: {delete: false}
+    fields:
+      - {name: title, label: Question, type: string, required: true}
+      - {name: text, label: Text, type: text, required: true}
+  - name: notes
+    label: Teaching notes
+    type: collection
+    path: _notes
+    fields:
+      - {name: title, label: Title, type: string, required: true}
+      - {name: summary, label: One line about the note, type: string}
+      - {name: order, label: Place in the list, type: number, default: 1}
+      - {name: published, label: Show on the website, type: boolean, default: true}
+      - {name: body, label: The note, type: rich-text, options: {format: markdown}}
+  - name: videos
+    label: Videos
+    type: file
+    path: _data/videos.yml
+    list: true
+    operations: {delete: false}
+    fields:
+      - {name: group, label: Group, type: string, required: true}
+      - name: items
+        label: Videos
+        type: object
+        list: {collapsible: {summary: "{title}"}}
+        fields:
+          - {name: title, label: Title, type: string, required: true}
+          - {name: id, label: "YouTube code, the part after youtu.be/", type: string, required: true}
+          - {name: length, label: "Length, such as 3:28", type: string}
+  - name: gallery
+    label: Gallery photographs
+    type: file
+    path: _data/gallery.yml
+    list: true
+    operations: {delete: false}
+    fields:
+      - {name: file, label: Photograph, type: image, required: true}
+      - {name: species, label: Species, type: string, required: true}
+      - {name: text, label: "What it shows, where and when", type: string, required: true}
+  - name: resources
+    label: Resources
+    type: file
+    path: _data/resources.yml
+    list: true
+    operations: {delete: false}
+    fields:
+      - {name: group, label: Group, type: string, required: true}
+      - name: items
+        label: Links
+        type: object
+        list: {collapsible: {summary: "{name}"}}
+        fields:
+          - {name: name, label: Name, type: string, required: true}
+          - {name: url, label: Address, type: string, required: true}
+          - {name: text, label: Why it is useful, type: text}
+  - name: contact
+    label: Contact page
+    type: file
+    path: _data/contact.yml
+    list: true
+    operations: {delete: false}
+    fields:
+      - {name: title, label: Title, type: string, required: true}
+      - {name: text, label: Text, type: text}
+      - {name: label, label: Words of the link, type: string, required: true}
+      - {name: subject, label: Subject of the e-mail, type: string, required: true}
+  - name: software
+    label: Software
+    type: file
+    path: _data/software.yml
+    list: true
+    operations: {delete: false}
+    fields:
+      - {name: name, label: Name, type: string, required: true}
+      - {name: text, label: What it is, type: text, required: true}
+      - name: uses
+        label: For whom
+        type: object
+        list: {collapsible: {summary: "{who}"}}
+        fields:
+          - {name: who, label: For whom, type: string, required: true}
+          - {name: what, label: What they can do, type: text, required: true}
+      - {name: open, label: Address that opens it, type: string}
+      - name: links
+        label: Other links
+        type: object
+        list: {collapsible: {summary: "{label}"}}
+        fields:
+          - {name: label, label: Words of the link, type: string, required: true}
+          - {name: url, label: Address, type: string, required: true}
+      - {name: repository, label: "GitHub repository, such as owner/name", type: string}
+      - {name: remark, label: Remark, type: text}
+      - {name: logo, label: Logo file, type: string}
+      - {name: picture, label: Picture file, type: string}
+      - {name: alt, label: Description of the picture for blind readers, type: string}
+      - {name: caption, label: Words below the picture, type: string}
+  - name: areas
+    label: Areas on the home page
+    type: file
+    path: _data/areas.yml
+    list: true
+    operations: {delete: false}
+    fields:
+      - {name: name, label: Name, type: string, required: true}
+      - {name: text, label: Text, type: text, required: true}
+      - {name: url, label: Page, type: string, required: true}
+      - {name: id, label: Short name inside the page (leave as it is), type: string}
