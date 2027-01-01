@@ -1,0 +1,6 @@
+# Field photographs on the Gallery page. They appear as soon as there is at least one.
+# 1. Upload the picture to assets/images/gallery/
+# 2. Remove the # signs below and change the words.
+# - file: my-photo.jpg
+#   species: Ceriagrion cerinorubellum
+#   text: A pair laying eggs, March 2026

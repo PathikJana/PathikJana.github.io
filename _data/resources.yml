@@ -1,0 +1,42 @@
+# The Resources page. To add a link, copy three lines inside a group.
+- group: Know your dragonflies and damselflies
+  items:
+    - name: Odonata of India
+      url: https://www.indianodonata.org/
+      text: Pictures, maps and seasons of the Indian species. You can send in your own sightings.
+    - name: iNaturalist
+      url: https://www.inaturalist.org/taxa/47792-Odonata
+      text: Upload a photograph, and other people help to name the animal.
+    - name: World Odonata List
+      url: https://www.pugetsound.edu/puget-sound-museum-natural-history/biodiversity-resources/insects/dragonflies/world-odonata-list
+      text: The accepted scientific names of all species in the world. Check a name here before you write it in a paper.
+- group: Books and journals, free to read
+  items:
+    - name: "Fraser: The Fauna of British India, Odonata, volume 1"
+      url: https://archive.org/details/FraserOdonata1
+      text: The classic work of 1933, with keys and drawings. Many names have changed since then.
+    - name: Biodiversity Heritage Library
+      url: https://www.biodiversitylibrary.org/
+      text: Old books and journals on plants and animals, scanned in full.
+    - name: Journal of Threatened Taxa
+      url: https://threatenedtaxa.org/index.php/JoTT
+      text: Field studies on wildlife, many of them from India.
+- group: Work with your data
+  items:
+    - name: FieldClass
+      url: https://shripkj-stack.github.io/fieldclass/
+      text: My free app for statistics, ecology and teaching.
+    - name: FieldClass user guide (PDF)
+      url: https://github.com/shripkj-stack/fieldclass/blob/main/docs/FieldClass_user_guide.pdf
+      text: Every tool explained step by step.
+    - name: R
+      url: https://www.r-project.org/
+      text: A free program for statistics, used in research all over the world.
+- group: Share your results
+  items:
+    - name: Zenodo
+      url: https://zenodo.org/
+      text: Store your data and get a DOI, so that others can find and cite them.
+    - name: ORCID
+      url: https://orcid.org/
+      text: A free number that keeps your papers apart from those of people with the same name.

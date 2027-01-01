@@ -1,0 +1,3 @@
+<div class="topic"><h3>{{ include.f.title }}</h3>
+<p>{{ include.f.text }}</p>
+<p class="note">{% for p in include.f.papers %}{% unless forloop.first %} and {% endunless %}<a href="https://doi.org/{{ p.doi }}">{{ p.label }}</a>{% endfor %}</p></div>

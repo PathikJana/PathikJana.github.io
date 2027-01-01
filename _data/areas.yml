@@ -1,0 +1,21 @@
+# The areas listed on the home page
+- name: Research
+  url: /research/
+  text: How damselflies choose plants for their eggs, why some males fight, and what these insects tell us about a wetland.
+- name: Publications
+  id: publications
+  url: /publications/
+  text: Papers and open data, each with its DOI and a citation ready to copy.
+- name: Teaching
+  url: /teaching/
+  text: A field exercise for your own pond, and short videos for students and teachers.
+- name: Software
+  id: fieldclass
+  url: /software/
+  text: FieldClass, a free app for biology research and teaching that also works without the internet.
+- name: Resources
+  url: /resources/
+  text: Free books, websites and tools for anyone who wants to start with dragonflies and damselflies.
+- name: Gallery
+  url: /gallery/
+  text: Damselflies and their plants in pictures.

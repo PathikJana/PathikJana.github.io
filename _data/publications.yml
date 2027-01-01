@@ -1,0 +1,61 @@
+# Papers, newest first. To add one, copy a whole block and change it.
+# free: true means that everyone can read the full text without paying.
+- year: 2026
+  title: Reproductive behaviour of <i>Ceriagrion cerinorubellum</i> (Brauer) (Coenagrionidae, Odonata) with special reference to substrate selection
+  authors: Jana PK, Mallick PH, Bhattacharya T
+  journal: Indian Journal of Entomology
+  details: published online
+  doi: 10.55446/IJE.2026.3722
+  free: true
+- year: 2024
+  title: "Preference and plasticity in selection of host for oviposition in Black Marsh Dart <i>Onychargia atrocyana</i> Selys, 1865 (Odonata: Zygoptera: Platycnemididae)"
+  authors: Jana PK, Mallick PH, Bhattacharya T
+  journal: Journal of Threatened Taxa
+  volume: 16
+  issue: 9
+  pages: 25904–25912
+  doi: 10.11609/jott.8757.16.9.25904-25912
+  free: true
+- year: 2024
+  title: Traditional harvesting practices employed for freshwater turtles by the indigenous communities along Shilabati River, West Bengal, India
+  authors: Mandal P, Jana PK, Mallick PH, Singh S, Bhattacharya T
+  journal: Journal of Threatened Taxa
+  volume: 16
+  issue: 5
+  pages: 25147–25156
+  doi: 10.11609/jott.8948.16.5.25147-25156
+  free: true
+- year: 2022
+  title: "Aspects of the reproductive behaviour of <i>Onychargia atrocyana</i> (Odonata: Platycnemididae)"
+  authors: Jana PK, Mallick PH, Bhattacharya T
+  journal: Notulae odonatologicae
+  volume: 9
+  issue: 9
+  pages: 429–440
+  doi: 10.60024/nodo.v9i9.a6
+- year: 2022
+  title: "Triple connection and female takeover in <i>Copera marginipes</i> (Odonata: Platycnemididae)"
+  authors: Jana PK, Mallick PH, Bhattacharya T
+  journal: Notulae odonatologicae
+  volume: 9
+  issue: 9
+  pages: 461–468
+  doi: 10.60024/nodo.v9i9.a10
+- year: 2021
+  title: "A study on the community structure of damselflies (Insecta: Odonata: Zygoptera) in Paschim Medinipur, West Bengal, India"
+  authors: Jana PK, Mallick PH, Bhattacharya T
+  journal: Journal of Threatened Taxa
+  volume: 13
+  issue: 7
+  pages: 18809–18816
+  doi: 10.11609/jott.6683.13.7.18809-18816
+  free: true
+- year: 2013
+  title: Relative tolerance of some tropical freshwater microcrustaceans to acidification
+  authors: Mallick PH, Jana PK, Chakraborty SK, Banerjee S
+  journal: Turkish Journal of Zoology
+  volume: 37
+  issue: 2
+  pages: 228–237
+  doi: 10.3906/zoo-1204-36
+  free: true
