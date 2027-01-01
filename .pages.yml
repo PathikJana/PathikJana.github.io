@@ -61,7 +61,8 @@ content:
       - {name: issue, label: Issue, type: string}
       - {name: pages, label: Pages, type: string}
       - {name: details, label: "Remark, such as published online", type: string}
-      - {name: doi, label: "DOI, without https://doi.org/", type: string, required: true}
+      - {name: doi, label: "DOI, without https://doi.org/", type: string}
+      - {name: link, label: "Address of the page, only if there is no DOI", type: string}
       - {name: free, label: Free to read, type: boolean}
   - name: datasets
     label: Open data
