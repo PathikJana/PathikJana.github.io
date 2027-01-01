@@ -1,4 +1,10 @@
 # News on the home page, newest first. To add one, copy three lines.
+- date: January 2027
+  text: My students can now read their notes here, after signing in with Google.
+  url: /study/
+- date: January 2027
+  text: Twenty new websites for students of zoology on the Resources page.
+  url: /resources/
 - date: December 2026
   text: FieldClass can now be installed on a computer or a phone, straight from its web page.
   url: https://shripkj-stack.github.io/fieldclass/

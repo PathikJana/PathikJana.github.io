@@ -8,14 +8,14 @@
   text: Papers and open data, each with its DOI and a citation ready to copy.
 - name: Teaching
   url: /teaching/
-  text: A field exercise for your own pond, and short videos for students and teachers.
+  text: Notes for my students, a field exercise for your own pond, and short videos.
 - name: Software
   id: fieldclass
   url: /software/
   text: FieldClass, a free app for biology research and teaching that also works without the internet.
 - name: Resources
   url: /resources/
-  text: Free books, websites and tools for anyone who wants to start with dragonflies and damselflies.
+  text: Free textbooks, virtual laboratories, websites and tools for students of zoology.
 - name: "Fieldwork & Gallery"
   url: /gallery/
   text: Damselflies and their plants in pictures.

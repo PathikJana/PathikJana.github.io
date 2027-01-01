@@ -74,3 +74,10 @@ document.querySelectorAll('.story').forEach(story => {
   const show = i => { pics.forEach((p, k) => { p.classList.toggle('on', k === i); p.ariaHidden = k === i ? null : 'true'; }); items.forEach((li, k) => li.classList.toggle('on', k === i)); };
   const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) show(items.indexOf(e.target)); }), { rootMargin: '-49% 0px -49% 0px' }); items.forEach(li => o.observe(li)); show(0);
 });
+// The button "Top" appears after two screens
+(() => {
+  const a = document.querySelector('.totop'); if (!a) return;
+  const look = () => { a.hidden = scrollY < innerHeight * 2; };
+  a.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0 }); [...document.querySelectorAll('.bar .me, .side .me')].find(m => m.offsetParent && getComputedStyle(m).visibility !== 'hidden')?.focus({ preventScroll: true }); });
+  addEventListener('scroll', look, { passive: true }); look();
+})();

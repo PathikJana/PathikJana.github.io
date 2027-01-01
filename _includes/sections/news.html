@@ -1,3 +1,3 @@
 {% if site.data.news.size > 0 %}<section class="dry white"><div class="wrap"><h2>News</h2>
-<ul class="news-list">{% for n in site.data.news limit: 5 %}<li><span>{{ n.date }}</span><p>{% if n.url %}<a href="{{ n.url }}">{{ n.text }}</a>{% else %}{{ n.text }}{% endif %}</p></li>{% endfor %}</ul>
+<ul class="news-list">{% for n in site.data.news limit: 5 %}<li><span>{{ n.date }}</span><p>{% if n.url %}<a href="{{ n.url | relative_url }}">{{ n.text }}</a>{% else %}{{ n.text }}{% endif %}</p></li>{% endfor %}</ul>
 </div></section>{% endif %}
