@@ -1,4 +1,4 @@
-<section class="dry"><div class="wrap"><p class="mail"><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+<section class="dry"><div class="wrap"><div class="intro big">{% if site.data.home.portrait %}<img class="portrait" src="{{ site.data.home.portrait | relative_url }}" width="414" height="414" alt="Dr. Pathik Kr Jana">{% endif %}<p class="mail"><a href="mailto:{{ site.email }}">{{ site.email }}</a></p></div>
 <div class="two">{% for c in site.data.contact %}<div><h2 class="small">{{ c.title }}</h2><p>{{ c.text }}</p><p class="act"><a href="mailto:{{ site.email }}?subject={{ c.subject | url_encode | replace: '+', '%20' }}">{{ c.label }}</a></p></div>{% endfor %}</div>
 </div></section>
 <section class="dry white"><div class="wrap"><h2>Elsewhere</h2>
