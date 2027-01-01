@@ -84,7 +84,8 @@ dl{margin:0}dt{font-weight:700}dd{margin:0 0 16px}
 .top a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px;text-decoration-color:var(--tail)}
 
 /* title band of the inner pages: the same stem, going down into the water */
-@media(min-width:861px){.band .top{max-width:calc(100% - 170px)}}
+@media(min-width:861px){.band .top{max-width:calc(100% - 170px);gap:4px 18px}.band .top .me{margin-right:8px}}
+@media(min-width:861px) and (max-width:1160px){.band .top .me{flex-basis:100%}.band .top{gap:0 16px}.home .top{gap:4px 15px;max-width:calc(100% - 150px)}}
 .band .split{position:relative;min-height:290px}
 .band .who{padding:44px 0 56px;align-self:end}
 .band h1{font-size:clamp(44px,5.4vw,66px);margin-bottom:18px}
