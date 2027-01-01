@@ -1,4 +1,4 @@
-# Field photographs on the Gallery page. With an odd number of photographs, the first one is shown large.
+# Field photographs on the Gallery page, shown one after another in this order.
 # To add one: upload the picture to assets/images/gallery/ and copy three lines.
 - file: /assets/images/gallery/ceriagrion-tandem-water-lily.jpg
   species: Ceriagrion cerinorubellum
