@@ -1,5 +1,15 @@
 # How to change the website
 
+## The easy way: forms
+
+1. Open [app.pagescms.org](https://app.pagescms.org) and sign in with GitHub.
+2. Open `PathikJana.github.io`.
+3. Choose what you want to change, such as Publications, News or Gallery photographs. Fill in the form and press **Save**.
+
+The website follows in a few minutes. Every saved change is kept in the history on GitHub, so nothing is lost.
+
+## The direct way: files
+
 Open the file on GitHub, press the **pencil**, change it, and press **Commit changes**. The website follows in a few minutes.
 
 | I want to | File |
@@ -14,7 +24,7 @@ Open the file on GitHub, press the **pencil**, change it, and press **Commit cha
 | add a link to the Resources page | `_data/resources.yml` |
 | add a field photograph | `_data/gallery.yml`, see below |
 | change the Contact page | `_data/contact.yml` |
-| change the message at the top of the home page | `index.html` |
+| change the message at the top of the home page | `_data/home.yml` |
 | change the menu | `_data/menu.yml` |
 | change the e-mail address | `_config.yml` |
 | hide a section, or change the order | the page in `pages/`, or `index.html` for the home page |
@@ -27,7 +37,7 @@ Copy a whole block, from one `- year:` to the next, paste it at the top of the l
 
 1. Open `_notes/template.md` and copy its text.
 2. In the folder `_notes`, press **Add file**, then **Create new file**. Give it a short name such as `insect-orders.md`.
-3. Paste the text, write the note, and remove the line `published: false`.
+3. Paste the text, write the note, and change `published: false` to `published: true`.
 
 The Teaching page then shows a part called Notes, with a link to the new page.
 
@@ -35,7 +45,7 @@ The Teaching page then shows a part called Notes, with a link to the new page.
 
 1. Make the picture smaller first: about 1,600 pixels wide, below 500 KB.
 2. Upload it to `assets/images/gallery/`.
-3. Add it to `_data/gallery.yml`, as shown in that file.
+3. Add it to `_data/gallery.yml`, as shown in that file, and remove the two signs `[]`.
 
 The Gallery page then shows a part called Photographs. Everybody can see and download the picture.
 
