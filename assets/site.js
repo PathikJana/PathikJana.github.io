@@ -31,3 +31,26 @@ document.querySelectorAll('[data-repository]').forEach(async p => {
     p.textContent = `Newest version: ${j.tag_name.replace(/^v/, '')}, published on ${day}.`; p.hidden = false;
   } catch (e) {}
 });
+// Slideshow in the gallery: goes on by itself while it is in sight, until somebody steers it
+document.querySelectorAll('.show').forEach(show => {
+  const box = show.querySelector('.slides'), all = [...box.children], n = all.length; if (n < 2) return;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, SECONDS = 7;
+  let now = 0, playing = !calm, seen = false, timer = 0;
+  const make = (text, parent, run) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.onclick = run; parent.append(b); return b; };
+  const bar = document.createElement('div'); bar.className = 'steer'; const thumbs = document.createElement('div'); thumbs.className = 'thumbs'; show.append(bar, thumbs);
+  const go = i => { i = (i + n) % n; box.scrollTo({ left: i * box.clientWidth, behavior: calm || Math.abs(i - now) > 1 ? 'instant' : 'smooth' }); mark(i); };
+  const by = f => () => { play(false); f(); };
+  make('Previous', bar, by(() => go(now - 1))); make('Next', bar, by(() => go(now + 1)));
+  const pause = make('Pause', bar, () => play(!playing)), count = document.createElement('span'); bar.append(count);
+  const small = all.map((f, i) => { const p = f.querySelector('img'), b = make('', thumbs, by(() => go(i))), t = document.createElement('img'); t.src = p.getAttribute('src'); t.alt = ''; t.loading = 'lazy'; b.append(t); b.setAttribute('aria-label', 'Show photograph ' + (i + 1)); const tall = () => p.classList.toggle('tall', p.naturalHeight > p.naturalWidth); p.complete ? tall() : p.addEventListener('load', tall); return b; });
+  function mark(i) { now = i; count.textContent = `${i + 1} of ${n}`; small.forEach((b, k) => k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); all.forEach((f, k) => { f.inert = k !== i; }); wait(); }
+  function play(on) { playing = on; pause.textContent = on ? 'Pause' : 'Play'; wait(); }
+  function wait() { clearTimeout(timer); if (playing && seen && !document.hidden) timer = setTimeout(() => go(now + 1), SECONDS * 1000); }
+  let still = 0; box.addEventListener('scroll', () => { clearTimeout(still); still = setTimeout(() => { const i = Math.round(box.scrollLeft / box.clientWidth); if (i !== now) mark(i); }, 120); });
+  ['pointerdown', 'wheel'].forEach(e => box.addEventListener(e, ev => { if (e !== 'wheel' || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) play(false); }, { passive: true }));
+  box.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); play(false); go(now + d); } });
+  new ResizeObserver(() => box.scrollTo({ left: now * box.clientWidth, behavior: 'instant' })).observe(box);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wait(); }, { threshold: .4 }).observe(box);
+  document.addEventListener('visibilitychange', wait);
+  mark(0); play(playing);
+});

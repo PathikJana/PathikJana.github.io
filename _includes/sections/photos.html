@@ -1,3 +1,4 @@
 {% if site.data.gallery.size > 0 %}<section class="dry"><div class="wrap"><h2>Photographs</h2>
-<div class="gallery">{% for g in site.data.gallery %}{% if g.file contains '/' %}{% assign src = g.file %}{% else %}{% assign src = '/assets/images/gallery/' | append: g.file %}{% endif %}<figure><a href="{{ src | relative_url }}"><img src="{{ src | relative_url }}" loading="lazy" alt="{{ g.species }}: {{ g.text | escape }}"></a><figcaption><i>{{ g.species }}</i>. {{ g.text }}</figcaption></figure>{% endfor %}</div>
-</div></section>{% endif %}
+<div class="show" role="group" aria-roledescription="slideshow" aria-label="Field photographs">
+<div class="slides" tabindex="0" aria-label="Photographs, one after another">{% for g in site.data.gallery %}{% if g.file contains '/' %}{% assign src = g.file %}{% else %}{% assign src = '/assets/images/gallery/' | append: g.file %}{% endif %}<figure><a href="{{ src | relative_url }}"><img src="{{ src | relative_url }}"{% unless forloop.first %} loading="lazy"{% endunless %} alt="{{ g.species }}: {{ g.text | escape }}"></a><figcaption><i>{{ g.species }}</i><span class="dot">. </span>{{ g.text }}</figcaption></figure>{% endfor %}</div>
+</div></div></section>{% endif %}
