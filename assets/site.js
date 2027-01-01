@@ -7,12 +7,12 @@ async function copy(text) {
   let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} t.remove(); return ok;
 }
 document.querySelectorAll('.pubs li').forEach(li => {
-  const d = li.dataset, title = clean(li.querySelector('a.t').textContent), link = 'https://doi.org/' + d.doi;
+  const d = li.dataset, title = clean(li.querySelector('a.t').textContent), link = d.doi ? 'https://doi.org/' + d.doi : d.link;
   const place = d.journal + (d.volume ? ` ${d.volume}(${d.issue}): ${d.pages}` : '');
   const plain = `${d.authors} (${d.year}). ${title}. ${place}. ${link}`;
   const names = d.authors.split(', ').map(n => { const p = n.split(' '), i = p.pop(); return p.join(' ') + ', ' + [...i].join('. ') + '.'; }).join(' and ');
-  const fields = [['author', names], ['title', title], [d.type === 'article' ? 'journal' : 'publisher', d.journal], ['year', d.year], ['volume', d.volume], ['number', d.issue], ['pages', d.pages.replace('–', '--')], ['doi', d.doi]].filter(f => f[1]);
-  const key = d.authors.split(' ')[0].toLowerCase() + d.year + title.split(' ').find(w => w.length > 4).toLowerCase().replace(/\W/g, '');
+  const fields = [['author', names], ['title', title], [d.type === 'article' ? 'journal' : 'publisher', d.journal], ['year', d.year], ['volume', d.volume], ['number', d.issue], ['pages', d.pages.replace('–', '--')], ['doi', d.doi], ['url', d.doi ? '' : d.link]].filter(f => f[1]);
+  const key = d.authors.split(' ')[0].toLowerCase() + d.year + title.split(' ').find(w => w.length > 4).toLowerCase().replace(/\W/g, '') + (d.type === 'misc' ? 'data' : '');
   const bib = `@${d.type}{${key},\n` + fields.map(f => `  ${f[0]} = {${f[1]}}`).join(',\n') + '\n}';
   for (const [label, text] of [['Copy citation', plain], ['Copy BibTeX', bib]]) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'cite'; b.textContent = label; b.setAttribute('aria-label', label + ': ' + title);

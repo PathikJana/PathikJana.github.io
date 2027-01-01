@@ -1,5 +1,15 @@
 # Papers, newest first. To add one, copy a whole block and change it.
 # free: true means that everyone can read the full text without paying.
+# A paper without a DOI gets a line "link:" with the address of its page instead of "doi:".
+- year: 2026
+  title: "An evidence map of oviposition-site selection in Coenagrionoidea (Odonata: Zygoptera) with exploratory quantitative synthesis"
+  authors: Jana PK, Manna S, Mallick PH, Bhattacharya T
+  journal: Journal of Contemporary Studies in Science and Innovation
+  volume: "2"
+  issue: "1"
+  pages: 86–114
+  link: https://debracollege.ac.in/jcssi/An-evidence-map-of-oviposition-site-selection-in-coenagrionoidea-odonata-zygoptera-with-exploratory-quantitative-synthesis.aspx
+  free: true
 - year: 2026
   title: Reproductive behaviour of <i>Ceriagrion cerinorubellum</i> (Brauer) (Coenagrionidae, Odonata) with special reference to substrate selection
   authors: Jana PK, Mallick PH, Bhattacharya T
