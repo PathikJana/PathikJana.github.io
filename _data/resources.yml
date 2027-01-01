@@ -1,4 +1,55 @@
 # The Resources page. To add a link, copy three lines inside a group.
+- group: Textbooks and courses
+  items:
+    - name: OpenStax Biology 2e
+      url: https://openstax.org/details/books/biology-2e
+      text: "A complete college textbook of biology. Read it online or download it free."
+    - name: e-PG Pathshala
+      url: https://epgp.inflibnet.ac.in/
+      text: "Lessons and videos for postgraduate courses, made by Indian teachers for the UGC. Useful for honours students too."
+    - name: SWAYAM
+      url: https://swayam.gov.in/
+      text: "Online courses from Indian universities. Learning is free. You pay only for the examination, if you want a certificate."
+    - name: National Digital Library of India
+      url: https://ndl.iitkgp.ac.in/
+      text: "One search for books, lectures and question papers from many libraries."
+    - name: NCERT textbooks
+      url: https://ncert.nic.in/textbook.php
+      text: "The school books as PDF files. Go back to them when a basic idea is not clear."
+- group: See it and try it
+  items:
+    - name: Histology Guide
+      url: https://histologyguide.com/
+      text: "Real tissue slides under a virtual microscope. Prepare here before the practical class."
+    - name: Virtual Labs
+      url: https://www.vlab.co.in/broad-area-biotechnology-and-biomedical-engineering
+      text: "Experiments on the screen: cell biology, immunology, microbiology, population ecology."
+    - name: Learn.Genetics
+      url: https://learn.genetics.utah.edu/
+      text: "Genetics and cell biology with clear pictures and small experiments."
+    - name: HHMI BioInteractive
+      url: https://www.biointeractive.org/
+      text: "Short films and exercises that start from real research."
+    - name: PDB-101
+      url: https://pdb101.rcsb.org/
+      text: "Proteins and other molecules in three dimensions, explained for students."
+    - name: Evolution 101
+      url: https://evolution.berkeley.edu/evolution-101/
+      text: "How evolution works, step by step, from the University of California."
+- group: Animals, plants and conservation
+  items:
+    - name: Animal Diversity Web
+      url: https://animaldiversity.org/
+      text: "Classification, habits and pictures of animals, from sponges to mammals."
+    - name: India Biodiversity Portal
+      url: https://indiabiodiversity.org/
+      text: "Species of India, with maps and sightings. You can add your own."
+    - name: GBIF
+      url: https://www.gbif.org/
+      text: "Records of where species were found, from all over the world. The data are free to download for a project."
+    - name: IUCN Red List
+      url: https://www.iucnredlist.org/
+      text: "How threatened a species is, and why. Always quote the category from here."
 - group: Know your dragonflies and damselflies
   items:
     - name: Odonata of India
@@ -21,6 +72,15 @@
     - name: Journal of Threatened Taxa
       url: https://threatenedtaxa.org/index.php/JoTT
       text: Field studies on wildlife, many of them from India.
+    - name: PubMed
+      url: https://pubmed.ncbi.nlm.nih.gov/
+      text: "Search for papers in biology and medicine. You always see the summary, and often a link to the free full paper."
+    - name: Directory of Open Access Journals
+      url: https://doaj.org/
+      text: "Journals that everybody can read without paying. Look here before you trust an unknown journal."
+    - name: Shodhganga
+      url: https://shodhganga.inflibnet.ac.in/
+      text: "PhD theses from Indian universities, in full. Good examples before you plan your own project."
 - group: Work with your data
   items:
     - name: FieldClass
@@ -40,3 +100,11 @@
     - name: ORCID
       url: https://orcid.org/
       text: A free number that keeps your papers apart from those of people with the same name.
+- group: Examinations and scholarships
+  items:
+    - name: CSIR-UGC NET
+      url: https://csirnet.nta.nic.in/
+      text: "The official page of the national test for research fellowships and teaching in science."
+    - name: National Scholarship Portal
+      url: https://scholarships.gov.in/
+      text: "Apply here for scholarships of the Government of India. Look at the last dates early."
