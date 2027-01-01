@@ -1,5 +1,8 @@
 # News on the home page, newest first. To add one, copy three lines.
 - date: January 2027
+  text: "New video: Which statistical test should I use? Four examples from biology and one common mistake."
+  url: https://youtu.be/1DhdgjKRP5o
+- date: January 2027
   text: My students can now read their notes here, after signing in with Google.
   url: /study/
 - date: January 2027
