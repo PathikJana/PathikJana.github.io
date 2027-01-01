@@ -13,7 +13,7 @@ I am a zoologist. I study how damselflies court, mate and choose the plants on w
 | [Teaching](https://pathikjana.github.io/teaching/) | A field exercise and short videos for students and teachers |
 | [Software](https://pathikjana.github.io/software/) | [FieldClass](https://github.com/shripkj-stack/fieldclass), a free app for biology research and teaching |
 | [Resources](https://pathikjana.github.io/resources/) | Free websites, books and tools |
-| [Gallery](https://pathikjana.github.io/gallery/) | Damselflies and their plants |
+| [Fieldwork & Gallery](https://pathikjana.github.io/gallery/) | Damselflies and their plants |
 | [Contact](https://pathikjana.github.io/contact/) | How to write to me |
 
 ORCID: [0000-0002-8721-3249](https://orcid.org/0000-0002-8721-3249). E-mail: [pathikjana@gmail.com](mailto:pathikjana@gmail.com)

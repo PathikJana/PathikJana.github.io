@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {% if page.url == '/' %}{% assign t = 'Dr. Pathik Kr Jana, zoologist' %}{% else %}{% capture t %}{{ page.title }} | {{ site.title }}{% endcapture %}{% endif %}
 {% assign d = page.description | default: page.summary | default: site.description %}
-<title>{{ t | strip_html }}</title>
+<title>{{ t | strip_html | escape }}</title>
 <meta name="description" content="{{ d | strip_html | escape }}">
 <link rel="canonical" href="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
 <meta property="og:title" content="{{ t | strip_html | escape }}"><meta property="og:type" content="website"><meta property="og:url" content="{{ site.url }}{{ page.url }}">

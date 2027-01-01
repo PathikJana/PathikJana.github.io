@@ -47,7 +47,7 @@ The Teaching page then shows a part called Notes, with a link to the new page.
 2. Upload it to `assets/images/gallery/`.
 3. Add it to `_data/gallery.yml`, as shown in that file, and remove the two signs `[]`.
 
-The Gallery page then shows a part called Photographs. Everybody can see and download the picture.
+The Fieldwork & Gallery page then shows a part called Photographs. Everybody can see and download the picture.
 
 ## Rules for the files in `_data`
 
