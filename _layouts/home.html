@@ -7,7 +7,6 @@ layout: base
   <h1>{{ site.title }}</h1>
   <p class="say">{{ site.data.home.message }}</p>
   <p class="post">{{ site.data.home.intro }}</p>
-  <p class="doors">{% if site.data.study.client_id != '' and site.data.study.service != '' %}<a class="first" href="{{ '/study/' | relative_url }}">Notes for my students</a>{% endif %}<a href="{{ '/publications/' | relative_url }}">Read my papers</a></p>
  </div>
 </header>
 {% for s in page.sections %}{% include sections/{{ s }}.html %}{% endfor %}

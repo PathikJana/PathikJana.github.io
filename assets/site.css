@@ -43,7 +43,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--tail);outline-offse
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#04202600 42%,#042026c9 66%,#042026ee)}
 .hero .words{width:41%;min-width:400px;padding:60px 44px 60px 0}
 .hero .words{container-type:inline-size}.hero h1{white-space:nowrap;font-size:44px;font-size:min(72px,12.2cqw)}
-.doors{display:flex;flex-wrap:wrap;gap:12px 14px;margin:28px 0 0}.doors a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:1.5px solid #a9cdc9;border-radius:5px;color:#fff;font-weight:700;text-decoration:none}.doors a:hover{background:#14525e;border-color:#fff}.doors .first{background:#fff;border-color:#fff;color:var(--deep)}.doors .first:hover{background:#d4ebe7}
 .hero .say{font:500 clamp(23px,2.1vw,29px)/1.34 Alegreya,Georgia,serif;margin:26px 0 22px}.hero .post{color:#d9eeea;margin:0;font-size:20px}
 .head{min-height:330px;display:flex;align-items:flex-end}.head .back{object-position:50% 40%}.head::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#042026e6,#042026a8 40%,#04202600 74%),linear-gradient(0deg,#04202666,#04202600 60%)}
 .head .wrap{width:100%;padding-block:56px 40px}.head .post{font-size:22px;line-height:1.4;margin:16px 0 0;max-width:24em}.head.plain{min-height:220px}
@@ -132,6 +131,6 @@ footer{border-top:1px solid var(--line);background:var(--air);padding:54px 0 36p
  .tell h3{gap:12px}
  .split{grid-template-columns:1fr}.up .text{padding:58px 0 10px}.up .art{width:min(100%,360px);margin-left:auto;padding:0}.up .art svg{overflow:hidden}.down .art{display:none}.down .text{padding:46px 0 58px;min-height:0}
 }
-@media(max-width:480px){.doors{gap:10px 8px}.doors a{padding:0 12px;font-size:17px}.steer button{padding:13px 14px}.slides figcaption{font-size:18px;min-height:6.2em}.thumbs img{width:56px;height:42px}.intro.big{flex-direction:column;align-items:flex-start;gap:20px}.portrait{width:150px;height:150px}}
+@media(max-width:480px){.steer button{padding:13px 14px}.slides figcaption{font-size:18px;min-height:6.2em}.thumbs img{width:56px;height:42px}.intro.big{flex-direction:column;align-items:flex-start;gap:20px}.portrait{width:150px;height:150px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.side,.live .stage img,.live .steps li{transition:none!important}}
-@media print{.totop,.doors,.side,.bar,.steer,.thumbs,.back{display:none}.page{margin:0;padding:0}.water,.hero,.head{background:none;color:#000}.water h2,.water h3{color:#000}}
+@media print{.totop,.side,.bar,.steer,.thumbs,.back{display:none}.page{margin:0;padding:0}.water,.hero,.head{background:none;color:#000}.water h2,.water h3{color:#000}}
