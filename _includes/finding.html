@@ -1,3 +1,4 @@
-<div class="topic"><h3>{{ include.f.title }}</h3>
+<div class="topic{% if include.f.photo %} seen{% endif %}"><div><h3>{{ include.f.title }}</h3>
 <p>{{ include.f.text }}</p>
-<p class="note">{% for p in include.f.papers %}{% unless forloop.first %} and {% endunless %}<a href="https://doi.org/{{ p.doi }}">{{ p.label }}</a>{% endfor %}</p></div>
+<p class="note">{% for p in include.f.papers %}{% unless forloop.first %} and {% endunless %}<a href="https://doi.org/{{ p.doi }}">{{ p.label }}</a>{% endfor %}</p></div>{% if include.f.photo %}
+<figure><img src="{{ include.f.photo | relative_url }}" loading="lazy" alt="{{ include.f.caption | strip_html | escape }}"><figcaption>{{ include.f.caption }}</figcaption></figure>{% endif %}</div>

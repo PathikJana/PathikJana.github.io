@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -10,16 +10,20 @@
 <link rel="canonical" href="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
 <meta property="og:title" content="{{ t | strip_html | escape }}"><meta property="og:type" content="website"><meta property="og:url" content="{{ site.url }}{{ page.url }}">
 <meta property="og:description" content="{{ d | strip_html | escape }}">
-<meta property="og:image" content="{{ site.url }}/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Dr. Pathik Kr Jana, with a drawing of a damselfly on a plant stem">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#dcebec">
+<meta property="og:image" content="{{ site.url }}/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Dr. Pathik Kr Jana, with a pair of damselflies on the bud of a water lily">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#08343d">
 <link rel="icon" href="{{ '/assets/images/icon.svg' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <script src="{{ '/assets/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 {% if page.url == '/' %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Pathik Kr Jana","honorificPrefix":"Dr.","jobTitle":"Zoologist","url":"{{ site.url }}/","email":"mailto:{{ site.email }}","sameAs":["https://orcid.org/{{ site.orcid }}","https://github.com/{{ site.github }}"]}</script>{% endif %}
 </head>
-<body{% if page.url == '/' %} class="home"{% endif %}>
+<body>
+<script>document.documentElement.classList.remove('no-js');try{if(localStorage.getItem('menu')==='small')document.documentElement.classList.add('small')}catch(e){}</script>
 <a class="skip" href="#main">Skip to the content</a>
+{% include menu.html %}
+<div class="page">
 {{ content }}
 {% include footer.html %}
+</div>
 </body>
 </html>

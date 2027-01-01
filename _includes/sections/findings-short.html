@@ -1,6 +1,0 @@
-<section class="water" id="findings"><div class="wrap split">
- <div class="text"><h2>What the pond has taught me</h2>
- {% for f in site.data.findings %}{% if f.home %}{% include finding.html f=f %}{% endif %}{% endfor %}
- <p class="more"><a href="{{ '/research/' | relative_url }}">Read all the findings</a></p></div>
- <div class="art">{% include art/under-short.svg %}</div>
-</div></section>

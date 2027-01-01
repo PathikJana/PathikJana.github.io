@@ -17,15 +17,17 @@ Open the file on GitHub, press the **pencil**, change it, and press **Commit cha
 | add a paper | `_data/publications.yml` |
 | add open data | `_data/datasets.yml` |
 | add news to the home page | `_data/news.yml` |
+| change the picture story on the home page | `_data/story.yml` |
 | change a finding | `_data/findings.yml` |
 | change the research questions | `_data/questions.yml` |
+| add the link to the study material | `_data/study.yml` |
 | add a video | `_data/videos.yml` |
 | add a program | `_data/software.yml` |
 | add a link to the Resources page | `_data/resources.yml` |
 | add a field photograph | `_data/gallery.yml`, see below |
 | change the Contact page | `_data/contact.yml` |
 | change the message at the top of the home page | `_data/home.yml` |
-| change the menu | `_data/menu.yml` |
+| change the side menu | `_data/menu.yml` |
 | change the e-mail address | `_config.yml` |
 | hide a section, or change the order | the page in `pages/`, or `index.html` for the home page |
 

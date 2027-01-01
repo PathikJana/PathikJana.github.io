@@ -1,1 +1,7 @@
-<nav class="top" aria-label="Main">{% unless page.url == '/' %}<a class="me" href="{{ '/' | relative_url }}">{{ site.title }}</a>{% endunless %}{% for m in site.data.menu %}{% assign first = m.url | slice: 0 %}<a href="{% if first == '#' %}{{ m.url }}{% else %}{{ m.url | relative_url }}{% endif %}"{% if page.url == m.url %} aria-current="page"{% endif %}>{{ m.name | escape }}</a>{% endfor %}</nav>
+<header class="bar"><a class="me" href="{{ '/' | relative_url }}">{{ site.title }}</a><button type="button" class="open" aria-expanded="false" aria-controls="side">Menu</button></header>
+<aside class="side" id="side" aria-label="Menu">
+ <a class="me" href="{{ '/' | relative_url }}">{% if site.data.home.portrait %}<img src="{{ site.data.home.portrait | relative_url }}" width="414" height="414" alt="">{% endif %}<span>{{ site.title }}</span></a>
+ <nav aria-label="Main"><ul><li><a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>{% include icon.html name="home" %}<span>Home</span></a></li></ul>
+ {% for g in site.data.menu %}<p class="g{{ forloop.index }}">{{ g.group }}</p><ul>{% for m in g.items %}<li><a href="{{ m.url | relative_url }}"{% if page.url == m.url or m.url == '/teaching/' and page.collection == 'notes' %} aria-current="page"{% endif %}>{% include icon.html name=m.icon %}<span>{{ m.name | escape }}</span></a></li>{% endfor %}</ul>{% endfor %}</nav>
+ <button type="button" class="slim"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 6l-6 6 6 6M19 6l-6 6 6 6"/></svg><span>Make the menu small</span></button>
+</aside>

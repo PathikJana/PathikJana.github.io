@@ -1,5 +1,7 @@
 # The words at the top of the home page
 message: Before you clear a pond of its weeds, look closely. The next generation of damselflies may be hidden inside the stems, leaves and petioles.
 intro: I study how damselflies court, mate and choose the plants on which they lay their eggs.
+# The large photograph at the top
+photo: /assets/images/head/home.jpg
 # Your photograph. Remove the next line to hide it.
 portrait: /assets/images/portrait.webp

@@ -1,0 +1,1 @@
+<header class="head{% unless page.photo %} plain{% endunless %}">{% if page.photo %}<img class="back" src="{{ page.photo | relative_url }}" alt="">{% endif %}<div class="wrap"><h1>{{ page.title | escape }}</h1>{% if include.intro %}<p class="post">{{ include.intro }}</p>{% endif %}</div></header>

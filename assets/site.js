@@ -54,3 +54,23 @@ document.querySelectorAll('.show').forEach(show => {
   document.addEventListener('visibilitychange', wait);
   mark(0); play(playing);
 });
+// Side menu: a drawer on phones, and a small version on computers that is remembered
+(() => {
+  const root = document.documentElement, side = document.getElementById('side'), open = document.querySelector('.bar .open'), slim = document.querySelector('.slim'); if (!side) return;
+  const set = on => { root.classList.toggle('menu-open', on); open.setAttribute('aria-expanded', on); open.textContent = on ? 'Close' : 'Menu'; if (on) side.querySelector('a').focus({ preventScroll: true }); };
+  open.onclick = () => set(!root.classList.contains('menu-open'));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { set(false); open.focus(); } });
+  document.addEventListener('click', e => { if (root.classList.contains('menu-open') && !side.contains(e.target) && e.target !== open) set(false); });
+  matchMedia('(min-width:1001px)').addEventListener('change', () => set(false));
+  const name = () => { const s = root.classList.contains('small'), t = s ? 'Make the menu wide' : 'Make the menu small'; slim.querySelector('span').textContent = t; slim.title = t; side.querySelectorAll('li a').forEach(a => s ? a.title = a.textContent.trim() : a.removeAttribute('title')); };
+  slim.onclick = () => { const s = root.classList.toggle('small'); try { localStorage.setItem('menu', s ? 'small' : 'wide'); } catch (e) {} name(); }; name();
+})();
+// Picture story: on a wide screen the photograph stays in place and changes with the text
+document.querySelectorAll('.story').forEach(story => {
+  const steps = story.querySelector('.steps'), items = [...steps.children]; if (!('IntersectionObserver' in window) || !items.length) return;
+  const live = document.createElement('div'), stage = document.createElement('div'); live.className = 'live'; stage.className = 'stage';
+  const pics = items.map(li => { const p = li.querySelector('img').cloneNode(); p.loading = 'eager'; stage.append(p); return p; });
+  steps.before(live); live.append(stage, steps);
+  const show = i => { pics.forEach((p, k) => { p.classList.toggle('on', k === i); p.ariaHidden = k === i ? null : 'true'; }); items.forEach((li, k) => li.classList.toggle('on', k === i)); };
+  const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) show(items.indexOf(e.target)); }), { rootMargin: '-49% 0px -49% 0px' }); items.forEach(li => o.observe(li)); show(0);
+});

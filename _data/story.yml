@@ -1,0 +1,25 @@
+# The picture story on the home page. Each step has a photograph, a title and a text.
+title: From meeting to eggs
+intro: One species, the black marsh dart <i>Onychargia atrocyana</i>, in five photographs.
+paper: 10.60024/nodo.v9i9.a6
+steps:
+  - title: They join
+    photo: /assets/images/gallery/onychargia-tandem.jpg
+    alt: A dark male holding a yellow-striped female behind the head
+    text: The dark male grips the yellow-striped female behind her head. At the mating site we saw no fight and no courtship. He will still be holding her when she lays her eggs.
+  - title: They mate
+    photo: /assets/images/gallery/onychargia-mating-wheel.jpg
+    alt: The pair mating, their bodies forming a closed wheel
+    text: The female bends her body forward, and the pair forms a closed wheel. It lasts from three and a half to nine and a half minutes.
+  - title: She goes under water
+    photo: /assets/images/gallery/onychargia-laying-eggs.jpg
+    alt: The male on a stem above the water, the female below him with her head under the surface
+    text: Still held by the male, she climbs down the plant until she is in the water. There she cuts her eggs into the stem, one after another.
+  - title: She rests and cleans herself
+    photo: /assets/images/gallery/onychargia-grooming.jpg
+    alt: A female alone on a leaf, bending her abdomen forward to her legs
+    text: Afterwards the female sits alone on a leaf and grooms her long abdomen. This rest can last almost four minutes.
+  - title: The plant keeps the record
+    photo: /assets/images/gallery/onychargia-egg-marks-colocasia.jpg
+    alt: Rows of small brown marks on a green petiole standing in water
+    text: Rows of small brown marks remain on this petiole of taro, <i>Colocasia esculenta</i>, where eggs were laid. Clear away the plant, and the eggs go with it.

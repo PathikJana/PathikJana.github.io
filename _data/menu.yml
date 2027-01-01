@@ -1,8 +1,14 @@
-# The menu at the top of every page
-- {name: Research, url: /research/}
-- {name: Publications, url: /publications/}
-- {name: Teaching, url: /teaching/}
-- {name: Software, url: /software/}
-- {name: Resources, url: /resources/}
-- {name: "Fieldwork & Gallery", url: /gallery/}
-- {name: Contact, url: /contact/}
+# The menu at the side of every page, in groups
+- group: My work
+  items:
+    - {name: Research, url: /research/, icon: research}
+    - {name: Publications, url: /publications/, icon: publications}
+    - {name: "Fieldwork & Gallery", url: /gallery/, icon: gallery}
+- group: Learn and use
+  items:
+    - {name: Teaching, url: /teaching/, icon: teaching}
+    - {name: Software, url: /software/, icon: software}
+    - {name: Resources, url: /resources/, icon: resources}
+- group: Write to me
+  items:
+    - {name: Contact, url: /contact/, icon: contact}
